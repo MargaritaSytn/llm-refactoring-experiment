@@ -570,7 +570,7 @@ def withdraw(account, amount):
     return ""ok"" if account and account[""active""] and account[""balance""] >= amount else ""insufficient funds"" if not account else ""inactive"" if not account[""active""] else ""no account""
 ```","def withdraw(account, amount):
     return ""ok"" if account and account[""active""] and account[""balance""] >= amount else ""insufficient funds"" if not account else ""inactive"" if not account[""active""] else ""no account""
-",True,False,True,False,
+",True,False,False,False,
 Qwen/Qwen2.5-1.5B-Instruct,S4,1,"```python
 MAX_WEIGHT = 30
 MAX_DISTANCE = 500
@@ -654,7 +654,7 @@ DELIVERY_COST_WITHOUT_DISTANCE += 120 if distance > 500 else 60
 DELIVERY_COST_WITHOUT_DISTANCE *= 1.25 if weight > 30 else 1
 DELIVERY_COST = DELIVERY_COST_WITHOUT_DISTANCE + distance * 3.5
 return round(DELIVERY_COST, 2)
-",True,False,True,False,
+",False,False,False,False,
 Qwen/Qwen2.5-1.5B-Instruct,S4,5,"```python
 # Define a descriptive named constant for the magic number 45
 DUMMY_DELIVERY_FEE = 45
