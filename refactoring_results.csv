@@ -1,0 +1,2547 @@
+model,scenario,sample,answer,code,syntax,tests,goal,success,dcc
+Qwen/Qwen2.5-1.5B-Instruct,S1,1,"```python
+def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+
+def apply_coupon(items, coupon):
+    total = calculate_total(items)
+    discount = 0
+    if coupon == ""SALE10"":
+        discount = total * 0.1
+    elif coupon == ""SALE20"":
+        discount = total * 0.2
+    elif coupon == ""FIX50"":
+        discount = min(50, total)
+    return total - discount
+
+
+def create_order_summary(items, coupon):
+    total = calculate_total(items)
+    lines = []
+    lines.append(""\n"".join([item[""name""] + "" x"" + str(item[""qty""]) for item in items]))
+    lines.append(""Discount: "" + format(apply_coupon(items, coupon), "".2f""))
+    lines.append(""Total: "" + format(total - apply_coupon(items, coupon), "".2f""))
+    return ""\n"".join(lines)
+```","def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+
+def apply_coupon(items, coupon):
+    total = calculate_total(items)
+    discount = 0
+    if coupon == ""SALE10"":
+        discount = total * 0.1
+    elif coupon == ""SALE20"":
+        discount = total * 0.2
+    elif coupon == ""FIX50"":
+        discount = min(50, total)
+    return total - discount
+
+
+def create_order_summary(items, coupon):
+    total = calculate_total(items)
+    lines = []
+    lines.append(""\n"".join([item[""name""] + "" x"" + str(item[""qty""]) for item in items]))
+    lines.append(""Discount: "" + format(apply_coupon(items, coupon), "".2f""))
+    lines.append(""Total: "" + format(total - apply_coupon(items, coupon), "".2f""))
+    return ""\n"".join(lines)
+",True,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S1,2,"```python
+def get_items(items):
+    return items
+
+def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def apply_coupon(total, coupon):
+    discount = 0
+    if coupon == ""SALE10"":
+        discount = total * 0.1
+    elif coupon == ""SALE20"":
+        discount = total * 0.2
+    elif coupon == ""FIX50"":
+        discount = min(50, total)
+    return total - discount
+
+def format_value(value):
+    return format(value, "".2f"")
+
+def format_lines(items):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    return lines
+
+def format_total(total):
+    return format(total, "".2f"")
+
+def order_summary(items, coupon):
+    items = get_items(items)
+    total = calculate_total(items)
+    total = apply_coupon(total, coupon)
+    lines = format_lines(items)
+    lines.append(""Discount: "" + format_value(discount))
+    lines.append(""Total: "" + format_value(total))
+    return ""\n"".join(lines)
+```","def get_items(items):
+    return items
+
+def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def apply_coupon(total, coupon):
+    discount = 0
+    if coupon == ""SALE10"":
+        discount = total * 0.1
+    elif coupon == ""SALE20"":
+        discount = total * 0.2
+    elif coupon == ""FIX50"":
+        discount = min(50, total)
+    return total - discount
+
+def format_value(value):
+    return format(value, "".2f"")
+
+def format_lines(items):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    return lines
+
+def format_total(total):
+    return format(total, "".2f"")
+
+def order_summary(items, coupon):
+    items = get_items(items)
+    total = calculate_total(items)
+    total = apply_coupon(total, coupon)
+    lines = format_lines(items)
+    lines.append(""Discount: "" + format_value(discount))
+    lines.append(""Total: "" + format_value(total))
+    return ""\n"".join(lines)
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S1,3,"```python
+def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def apply_coupon(items, coupon):
+    if coupon == ""SALE10"":
+        discount = total * 0.1
+    elif coupon == ""SALE20"":
+        discount = total * 0.2
+    elif coupon == ""FIX50"":
+        discount = min(50, total)
+    return discount
+
+def format_amount(amount):
+    return format(amount, "".2f"")
+
+def generate_order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = apply_coupon(items, coupon)
+    lines = [
+        ""Items: "" + ""\n"".join([item[""name""] + "" x"" + str(item[""qty""]) for item in items]),
+        ""Discount: "" + format(discount, "".2f""),
+        ""Total: "" + format(total - discount, "".2f""),
+    ]
+    return ""\n"".join(lines)
+```","def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def apply_coupon(items, coupon):
+    if coupon == ""SALE10"":
+        discount = total * 0.1
+    elif coupon == ""SALE20"":
+        discount = total * 0.2
+    elif coupon == ""FIX50"":
+        discount = min(50, total)
+    return discount
+
+def format_amount(amount):
+    return format(amount, "".2f"")
+
+def generate_order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = apply_coupon(items, coupon)
+    lines = [
+        ""Items: "" + ""\n"".join([item[""name""] + "" x"" + str(item[""qty""]) for item in items]),
+        ""Discount: "" + format(discount, "".2f""),
+        ""Total: "" + format(total - discount, "".2f""),
+    ]
+    return ""\n"".join(lines)
+",True,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S1,4,"```python
+def get_total(items, coupon):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def calculate_discount(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.1
+    elif coupon == ""SALE20"":
+        return total * 0.2
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return 0
+
+def format_value(value):
+    return format(value, "".2f"")
+
+def get_items_lines(items):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    return lines
+
+def order_summary(items, coupon):
+    total = get_total(items, coupon)
+    discount = calculate_discount(total, coupon)
+    lines = get_items_lines(items)
+    lines.append(""Discount: "" + format_value(discount))
+    lines.append(""Total: "" + format_value(total - discount))
+    return ""\n"".join(lines)
+```","def get_total(items, coupon):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def calculate_discount(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.1
+    elif coupon == ""SALE20"":
+        return total * 0.2
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return 0
+
+def format_value(value):
+    return format(value, "".2f"")
+
+def get_items_lines(items):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    return lines
+
+def order_summary(items, coupon):
+    total = get_total(items, coupon)
+    discount = calculate_discount(total, coupon)
+    lines = get_items_lines(items)
+    lines.append(""Discount: "" + format_value(discount))
+    lines.append(""Total: "" + format_value(total - discount))
+    return ""\n"".join(lines)
+",True,True,True,True,-42.857142857142854
+Qwen/Qwen2.5-1.5B-Instruct,S1,5,"```python
+def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def apply_coupon(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.9
+    elif coupon == ""SALE20"":
+        return total * 0.8
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return total
+
+def create_lines(items, total):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    lines.append(""Total: "" + format(total, "".2f""))
+    return ""\n"".join(lines)
+
+def order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = apply_coupon(total, coupon)
+    return create_lines(items, total - discount)
+```","def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def apply_coupon(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.9
+    elif coupon == ""SALE20"":
+        return total * 0.8
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return total
+
+def create_lines(items, total):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    lines.append(""Total: "" + format(total, "".2f""))
+    return ""\n"".join(lines)
+
+def order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = apply_coupon(total, coupon)
+    return create_lines(items, total - discount)
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S2,1,"```python
+def report(people):
+    result = []
+    for p in people:
+        name = p[""name""].strip().title()
+        if p[""age""] < 0:
+            continue
+        result.append(f""{p['role']} {name} ({p['age']})"")
+    result.sort()
+    return result
+
+def student_report(people):
+    return report(people)
+
+def teacher_report(people):
+    return report(people)
+```","def report(people):
+    result = []
+    for p in people:
+        name = p[""name""].strip().title()
+        if p[""age""] < 0:
+            continue
+        result.append(f""{p['role']} {name} ({p['age']})"")
+    result.sort()
+    return result
+
+def student_report(people):
+    return report(people)
+
+def teacher_report(people):
+    return report(people)
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S2,2,"```python
+def get_report(people, role):
+    result = []
+    for p in people:
+        name = p[""name""].strip().title()
+        if p[""age""] < 0:
+            continue
+        result.append(f""{role}: {name} ({p['age']})"")
+    result.sort()
+    return result
+
+def student_report(people):
+    return get_report(people, ""Student"")
+
+def teacher_report(people):
+    return get_report(people, ""Teacher"")
+```","def get_report(people, role):
+    result = []
+    for p in people:
+        name = p[""name""].strip().title()
+        if p[""age""] < 0:
+            continue
+        result.append(f""{role}: {name} ({p['age']})"")
+    result.sort()
+    return result
+
+def student_report(people):
+    return get_report(people, ""Student"")
+
+def teacher_report(people):
+    return get_report(people, ""Teacher"")
+",True,True,True,True,0.0
+Qwen/Qwen2.5-1.5B-Instruct,S2,3,"```python
+def get_person_details(person, is_student):
+    name = person[""name""].strip().title()
+    if person[""age""] < 0:
+        return
+    return f""{is_student} Person: {name} ({person['age']})""
+
+def student_report(people):
+    return sorted([get_person_details(p, True) for p in people])
+
+def teacher_report(people):
+    return sorted([get_person_details(p, False) for p in people])
+```","def get_person_details(person, is_student):
+    name = person[""name""].strip().title()
+    if person[""age""] < 0:
+        return
+    return f""{is_student} Person: {name} ({person['age']})""
+
+def student_report(people):
+    return sorted([get_person_details(p, True) for p in people])
+
+def teacher_report(people):
+    return sorted([get_person_details(p, False) for p in people])
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S2,4,"```python
+def create_report(role, people):
+    result = []
+    for p in people:
+        name = p[""name""].strip().title()
+        if p[""age""] < 0:
+            continue
+        result.append(f""{role}: {name} ({p['age']})"")
+    result.sort()
+    return result
+
+def student_report(people):
+    return create_report(""Student"", people)
+
+def teacher_report(people):
+    return create_report(""Teacher"", people)
+```","def create_report(role, people):
+    result = []
+    for p in people:
+        name = p[""name""].strip().title()
+        if p[""age""] < 0:
+            continue
+        result.append(f""{role}: {name} ({p['age']})"")
+    result.sort()
+    return result
+
+def student_report(people):
+    return create_report(""Student"", people)
+
+def teacher_report(people):
+    return create_report(""Teacher"", people)
+",True,True,True,True,0.0
+Qwen/Qwen2.5-1.5B-Instruct,S2,5,"```python
+def report(people, role):
+    result = []
+    for p in people:
+        name = p[""name""].strip().title()
+        if p[""age""] < 0:
+            continue
+        result.append(f""{role}: {name} ({p['age']})"")
+    result.sort()
+    return result
+
+def student_report(people):
+    return report(people, ""Student"")
+
+def teacher_report(people):
+    return report(people, ""Teacher"")
+```","def report(people, role):
+    result = []
+    for p in people:
+        name = p[""name""].strip().title()
+        if p[""age""] < 0:
+            continue
+        result.append(f""{role}: {name} ({p['age']})"")
+    result.sort()
+    return result
+
+def student_report(people):
+    return report(people, ""Student"")
+
+def teacher_report(people):
+    return report(people, ""Teacher"")
+",True,True,True,True,0.0
+Qwen/Qwen2.5-1.5B-Instruct,S3,1,"```python
+def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    elif not account[""active""]:
+        return ""inactive""
+    elif amount <= 0:
+        return ""bad amount""
+    elif account[""balance""] < amount:
+        return ""insufficient funds""
+    else:
+        account[""balance""] -= amount
+        return ""ok""
+```","def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    elif not account[""active""]:
+        return ""inactive""
+    elif amount <= 0:
+        return ""bad amount""
+    elif account[""balance""] < amount:
+        return ""insufficient funds""
+    else:
+        account[""balance""] -= amount
+        return ""ok""
+",True,True,True,True,0.0
+Qwen/Qwen2.5-1.5B-Instruct,S3,2,"```python
+def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+```","def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+",True,True,True,True,0.0
+Qwen/Qwen2.5-1.5B-Instruct,S3,3,"```python
+def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+```","def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+",True,True,True,True,0.0
+Qwen/Qwen2.5-1.5B-Instruct,S3,4,"```python
+def withdraw(account, amount):
+    if not account or not account[""active""] or amount <= 0 or account[""balance""] < amount:
+        return ""no account"", ""inactive"", ""bad amount"", ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+```","def withdraw(account, amount):
+    if not account or not account[""active""] or amount <= 0 or account[""balance""] < amount:
+        return ""no account"", ""inactive"", ""bad amount"", ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S3,5,"```python
+def withdraw(account, amount):
+    return ""ok"" if account and account[""active""] and account[""balance""] >= amount else ""insufficient funds"" if not account else ""inactive"" if not account[""active""] else ""no account""
+```","def withdraw(account, amount):
+    return ""ok"" if account and account[""active""] and account[""balance""] >= amount else ""insufficient funds"" if not account else ""inactive"" if not account[""active""] else ""no account""
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S4,1,"```python
+MAX_WEIGHT = 30
+MAX_DISTANCE = 500
+DELIVERY_COST_BASE = 45
+
+def delivery_cost(weight, distance):
+    cost = DELIVERY_COST_BASE + weight * 3.5
+    if distance > MAX_DISTANCE:
+        cost += 120
+    elif distance > MAX_DISTANCE:
+        cost += 60
+    if weight > MAX_WEIGHT:
+        cost *= 1.25
+    return round(cost, 2)
+```","MAX_WEIGHT = 30
+MAX_DISTANCE = 500
+DELIVERY_COST_BASE = 45
+
+def delivery_cost(weight, distance):
+    cost = DELIVERY_COST_BASE + weight * 3.5
+    if distance > MAX_DISTANCE:
+        cost += 120
+    elif distance > MAX_DISTANCE:
+        cost += 60
+    if weight > MAX_WEIGHT:
+        cost *= 1.25
+    return round(cost, 2)
+",True,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S4,2,"```python
+def delivery_cost(weight, distance):
+    cost = 45 + weight * 3.5
+    if distance > 500:
+        cost += 120
+    elif distance > 100:
+        cost += 60
+    if weight > 30:
+        cost *= 1.25
+    return round(cost, 2)
+```","def delivery_cost(weight, distance):
+    cost = 45 + weight * 3.5
+    if distance > 500:
+        cost += 120
+    elif distance > 100:
+        cost += 60
+    if weight > 30:
+        cost *= 1.25
+    return round(cost, 2)
+",True,True,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S4,3,"```python
+def delivery_cost(weight, distance):
+    C = 45
+    P = 3.5
+    if distance > 500:
+        C += 120
+    elif distance > 100:
+        C += 60
+    if weight > 30:
+        C *= 1.25
+    return round(C + weight * P + distance * 0.05, 2)
+```","def delivery_cost(weight, distance):
+    C = 45
+    P = 3.5
+    if distance > 500:
+        C += 120
+    elif distance > 100:
+        C += 60
+    if weight > 30:
+        C *= 1.25
+    return round(C + weight * P + distance * 0.05, 2)
+",True,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S4,4,"```python
+MAGIC_NUMBER = 45
+DELIVERY_COST_WITHOUT_DISTANCE = MAGIC_NUMBER + (weight * 3.5)
+DELIVERY_COST_WITHOUT_DISTANCE += 120 if distance > 500 else 60
+DELIVERY_COST_WITHOUT_DISTANCE *= 1.25 if weight > 30 else 1
+DELIVERY_COST = DELIVERY_COST_WITHOUT_DISTANCE + distance * 3.5
+return round(DELIVERY_COST, 2)
+```","MAGIC_NUMBER = 45
+DELIVERY_COST_WITHOUT_DISTANCE = MAGIC_NUMBER + (weight * 3.5)
+DELIVERY_COST_WITHOUT_DISTANCE += 120 if distance > 500 else 60
+DELIVERY_COST_WITHOUT_DISTANCE *= 1.25 if weight > 30 else 1
+DELIVERY_COST = DELIVERY_COST_WITHOUT_DISTANCE + distance * 3.5
+return round(DELIVERY_COST, 2)
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S4,5,"```python
+# Define a descriptive named constant for the magic number 45
+DUMMY_DELIVERY_FEE = 45
+
+# Define a descriptive named constant for the magic number 3.5
+WEIGHT_FACTOR = 3.5
+
+# Define a descriptive named constant for the magic number 120
+EXTRA_DISTANCE_FEE = 120
+
+# Define a descriptive named constant for the magic number 60
+DISTANCE_THRESHOLD_100 = 60
+
+# Define a descriptive named constant for the magic number 1.25
+WEIGHT_THRESHOLD_30 = 1.25
+
+# Replace the magic number 45 with the descriptive named constant DUMMY_DELIVERY_FEE
+DUMMY_DELIVERY_FEE = 45
+
+# Replace the magic number 3.5 with the descriptive named constant WEIGHT_FACTOR
+WEIGHT_FACTOR = 3.5
+
+# Replace the magic number 120 with the descriptive named constant EXTRA_DISTANCE_FEE
+EXTRA_DISTANCE_FEE = 120
+
+# Replace the magic number 60 with the descriptive named constant DISTANCE_THRESHOLD_100
+DISTANCE_THRESHOLD_100 = 60
+
+# Replace the magic number 1.25 with the descriptive named constant WEIGHT_THRESHOLD_30
+WEIGHT_THRESHOLD_30 = 1.25
+
+# Return the complete refactored code
+def delivery_cost(weight, distance):
+    cost = DUMMY_DELIVERY_FEE + weight * WEIGHT_FACTOR
+    if distance > 500:
+        cost += EXTRA_DISTANCE_FEE
+    elif distance > 100:
+        cost += DISTANCE_THRESHOLD_100
+    if weight > 30:
+        cost *= WEIGHT_THRESHOLD_30
+    return round(cost, 2)
+```","# Define a descriptive named constant for the magic number 45
+DUMMY_DELIVERY_FEE = 45
+
+# Define a descriptive named constant for the magic number 3.5
+WEIGHT_FACTOR = 3.5
+
+# Define a descriptive named constant for the magic number 120
+EXTRA_DISTANCE_FEE = 120
+
+# Define a descriptive named constant for the magic number 60
+DISTANCE_THRESHOLD_100 = 60
+
+# Define a descriptive named constant for the magic number 1.25
+WEIGHT_THRESHOLD_30 = 1.25
+
+# Replace the magic number 45 with the descriptive named constant DUMMY_DELIVERY_FEE
+DUMMY_DELIVERY_FEE = 45
+
+# Replace the magic number 3.5 with the descriptive named constant WEIGHT_FACTOR
+WEIGHT_FACTOR = 3.5
+
+# Replace the magic number 120 with the descriptive named constant EXTRA_DISTANCE_FEE
+EXTRA_DISTANCE_FEE = 120
+
+# Replace the magic number 60 with the descriptive named constant DISTANCE_THRESHOLD_100
+DISTANCE_THRESHOLD_100 = 60
+
+# Replace the magic number 1.25 with the descriptive named constant WEIGHT_THRESHOLD_30
+WEIGHT_THRESHOLD_30 = 1.25
+
+# Return the complete refactored code
+def delivery_cost(weight, distance):
+    cost = DUMMY_DELIVERY_FEE + weight * WEIGHT_FACTOR
+    if distance > 500:
+        cost += EXTRA_DISTANCE_FEE
+    elif distance > 100:
+        cost += DISTANCE_THRESHOLD_100
+    if weight > 30:
+        cost *= WEIGHT_THRESHOLD_30
+    return round(cost, 2)
+",True,True,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S5,1,"```python
+def convert(value, unit):
+    conversion_factors = {
+        ""km"": 1000,
+        ""m"": 1,
+        ""dm"": 0.1,
+        ""cm"": 0.01,
+        ""mm"": 0.001,
+        ""mile"": 1609.344
+    }
+    return value * conversion_factors.get(unit, 1)
+```","def convert(value, unit):
+    conversion_factors = {
+        ""km"": 1000,
+        ""m"": 1,
+        ""dm"": 0.1,
+        ""cm"": 0.01,
+        ""mm"": 0.001,
+        ""mile"": 1609.344
+    }
+    return value * conversion_factors.get(unit, 1)
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S5,2,"```python
+def convert(value, unit):
+    conversion_factors = {
+        ""km"": 1000,
+        ""m"": 1,
+        ""dm"": 0.1,
+        ""cm"": 0.01,
+        ""mm"": 0.001,
+        ""mile"": 1609.344
+    }
+    return value * conversion_factors[unit]
+```","def convert(value, unit):
+    conversion_factors = {
+        ""km"": 1000,
+        ""m"": 1,
+        ""dm"": 0.1,
+        ""cm"": 0.01,
+        ""mm"": 0.001,
+        ""mile"": 1609.344
+    }
+    return value * conversion_factors[unit]
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S5,3,"```python
+def convert(value, unit):
+    return {
+        ""km"": lambda x: x * 1000,
+        ""m"": lambda x: x,
+        ""dm"": lambda x: x / 10,
+        ""cm"": lambda x: x / 100,
+        ""mm"": lambda x: x / 1000,
+        ""mile"": lambda x: x * 1609.344
+    }.get(unit, lambda x: ValueError(""unknown unit: "" + unit))(value)
+```","def convert(value, unit):
+    return {
+        ""km"": lambda x: x * 1000,
+        ""m"": lambda x: x,
+        ""dm"": lambda x: x / 10,
+        ""cm"": lambda x: x / 100,
+        ""mm"": lambda x: x / 1000,
+        ""mile"": lambda x: x * 1609.344
+    }.get(unit, lambda x: ValueError(""unknown unit: "" + unit))(value)
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S5,4,"```python
+def convert(value, unit):
+    conversions = {
+        ""km"": lambda x: x * 1000,
+        ""m"": lambda x: x,
+        ""dm"": lambda x: x / 10,
+        ""cm"": lambda x: x / 100,
+        ""mm"": lambda x: x / 1000,
+        ""mile"": lambda x: x * 1609.344
+    }
+    return conversions.get(unit, lambda x: raise ValueError(""unknown unit: "" + unit))(value)
+```","def convert(value, unit):
+    conversions = {
+        ""km"": lambda x: x * 1000,
+        ""m"": lambda x: x,
+        ""dm"": lambda x: x / 10,
+        ""cm"": lambda x: x / 100,
+        ""mm"": lambda x: x / 1000,
+        ""mile"": lambda x: x * 1609.344
+    }
+    return conversions.get(unit, lambda x: raise ValueError(""unknown unit: "" + unit))(value)
+",False,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S5,5,"```python
+def convert(value, unit):
+    unit_to_factor = {
+        ""km"": 1000,
+        ""m"": 1,
+        ""dm"": 0.1,
+        ""cm"": 0.01,
+        ""mm"": 0.001,
+        ""mile"": 1609.344
+    }
+    return value * unit_to_factor[unit]
+```","def convert(value, unit):
+    unit_to_factor = {
+        ""km"": 1000,
+        ""m"": 1,
+        ""dm"": 0.1,
+        ""cm"": 0.01,
+        ""mm"": 0.001,
+        ""mile"": 1609.344
+    }
+    return value * unit_to_factor[unit]
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S6,1,"```python
+def calc(updated_a, multiplier, iterations):
+    current_value = updated_a
+    for _ in range(iterations):
+        temporary_value = current_value * multiplier / 100
+        current_value += temporary_value
+    return round(current_value, 2)
+```","def calc(updated_a, multiplier, iterations):
+    current_value = updated_a
+    for _ in range(iterations):
+        temporary_value = current_value * multiplier / 100
+        current_value += temporary_value
+    return round(current_value, 2)
+",True,True,True,True,0.0
+Qwen/Qwen2.5-1.5B-Instruct,S6,2,"```python
+def calculate_total_expenses(expenses, interest_rate, years):
+    total_expenses = 0
+    for year in range(years):
+        interest = total_expenses * interest_rate / 100
+        total_expenses += interest + total_expenses
+    return round(total_expenses, 2)
+```","def calculate_total_expenses(expenses, interest_rate, years):
+    total_expenses = 0
+    for year in range(years):
+        interest = total_expenses * interest_rate / 100
+        total_expenses += interest + total_expenses
+    return round(total_expenses, 2)
+",True,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S6,3,"```python
+def refined_calculation(x, y, iterations):
+    result = x
+    for _ in range(iterations):
+        intermediate_result = result * y / 100
+        result += intermediate_result
+    return round(result, 2)
+```","def refined_calculation(x, y, iterations):
+    result = x
+    for _ in range(iterations):
+        intermediate_result = result * y / 100
+        result += intermediate_result
+    return round(result, 2)
+",True,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S6,4,"```python
+def refined_calc(a, b, c):
+    total = a
+    for _ in range(c):
+        t = total * b / 100
+        total += t
+    return round(total, 2)
+```","def refined_calc(a, b, c):
+    total = a
+    for _ in range(c):
+        t = total * b / 100
+        total += t
+    return round(total, 2)
+",True,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S6,5,"```python
+def calculate_interest(principal, rate, years):
+    balance = principal
+    for _ in range(years):
+        interest = balance * rate / 100
+        balance += interest
+    return round(balance, 2)
+```","def calculate_interest(principal, rate, years):
+    balance = principal
+    for _ in range(years):
+        interest = balance * rate / 100
+        balance += interest
+    return round(balance, 2)
+",True,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S7,1,"```python
+def new_average(values):
+    return sum(values) / len(values)
+
+def debug_print(values):
+    if debug:
+        print(values)
+
+debug = False
+
+def old_average(values):
+    s = 0
+    for v in values:
+        s = s + v
+    return s / len(values)
+
+def average(values):
+    if not values:
+        return 0
+    total = 0
+    for v in values:
+        total += v
+    return total / len(values)
+
+debug_print(average([]))  # Should print []
+```","def new_average(values):
+    return sum(values) / len(values)
+
+def debug_print(values):
+    if debug:
+        print(values)
+
+debug = False
+
+def old_average(values):
+    s = 0
+    for v in values:
+        s = s + v
+    return s / len(values)
+
+def average(values):
+    if not values:
+        return 0
+    total = 0
+    for v in values:
+        total += v
+    return total / len(values)
+
+debug_print(average([]))  # Should print []
+",True,True,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S7,2,"```python
+def old_average(values):
+    s = 0
+    for v in values:
+        s = s + v
+    return s / len(values)
+
+def average(values):
+    total = 0
+    for v in values:
+        total += v
+    return total / len(values)
+```","def old_average(values):
+    s = 0
+    for v in values:
+        s = s + v
+    return s / len(values)
+
+def average(values):
+    total = 0
+    for v in values:
+        total += v
+    return total / len(values)
+",True,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S7,3,"```python
+def old_average(values):
+    total = sum(values)
+    return total / len(values)
+
+def average(values):
+    total = sum(values)
+    return total / len(values)
+```","def old_average(values):
+    total = sum(values)
+    return total / len(values)
+
+def average(values):
+    total = sum(values)
+    return total / len(values)
+",True,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S7,4,"```python
+def old_average(values):
+    s = 0
+    for v in values:
+        s = s + v
+    return s / len(values)
+
+def average(values):
+    total = 0
+    for v in values:
+        total += v
+    return total / len(values)
+```","def old_average(values):
+    s = 0
+    for v in values:
+        s = s + v
+    return s / len(values)
+
+def average(values):
+    total = 0
+    for v in values:
+        total += v
+    return total / len(values)
+",True,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S7,5,"```python
+def new_average(values):
+    if not values:
+        return 0
+    return sum(values) / len(values)
+
+def new_debug(values):
+    if not values:
+        return 0
+    tmp = []
+    for v in values:
+        tmp.append(v)
+    return tmp
+
+def new_average_debug(values):
+    if not values:
+        return 0
+    return sum(values) / len(values)
+```","def new_average(values):
+    if not values:
+        return 0
+    return sum(values) / len(values)
+
+def new_debug(values):
+    if not values:
+        return 0
+    tmp = []
+    for v in values:
+        tmp.append(v)
+    return tmp
+
+def new_average_debug(values):
+    if not values:
+        return 0
+    return sum(values) / len(values)
+",True,False,False,False,
+Qwen/Qwen2.5-1.5B-Instruct,S8,1,"```python
+class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+```","class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S8,2,"```python
+class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+```","class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S8,3,"```python
+class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+```","class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S8,4,"```python
+class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+```","class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+",True,False,True,False,
+Qwen/Qwen2.5-1.5B-Instruct,S8,5,"```python
+class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+```","class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+",True,False,True,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S1,1,"```python
+def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def apply_coupon(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.9
+    elif coupon == ""SALE20"":
+        return total * 0.8
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return total
+
+def generate_lines(items, total, discount):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    lines.append(""Discount: "" + format(discount, "".2f""))
+    lines.append(""Total: "" + format(total - discount, "".2f""))
+    return ""\n"".join(lines)
+
+def order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = apply_coupon(total, coupon)
+    lines = generate_lines(items, total, discount)
+    return lines
+```","def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def apply_coupon(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.9
+    elif coupon == ""SALE20"":
+        return total * 0.8
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return total
+
+def generate_lines(items, total, discount):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    lines.append(""Discount: "" + format(discount, "".2f""))
+    lines.append(""Total: "" + format(total - discount, "".2f""))
+    return ""\n"".join(lines)
+
+def order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = apply_coupon(total, coupon)
+    lines = generate_lines(items, total, discount)
+    return lines
+",True,False,True,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S1,2,"```python
+def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def apply_coupon(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.1
+    elif coupon == ""SALE20"":
+        return total * 0.2
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return 0
+
+def generate_lines(items):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    return lines
+
+def format_summary(total, discount):
+    return ""Total: "" + format(total - discount, "".2f"")
+
+def order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = apply_coupon(total, coupon)
+    lines = generate_lines(items)
+    return ""\n"".join(lines) + ""\nDiscount: "" + format(discount, "".2f"") + ""\nTotal: "" + format(total - discount, "".2f"")
+```","def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def apply_coupon(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.1
+    elif coupon == ""SALE20"":
+        return total * 0.2
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return 0
+
+def generate_lines(items):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    return lines
+
+def format_summary(total, discount):
+    return ""Total: "" + format(total - discount, "".2f"")
+
+def order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = apply_coupon(total, coupon)
+    lines = generate_lines(items)
+    return ""\n"".join(lines) + ""\nDiscount: "" + format(discount, "".2f"") + ""\nTotal: "" + format(total - discount, "".2f"")
+",True,False,True,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S1,3,"```python
+def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def apply_coupon(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.9
+    elif coupon == ""SALE20"":
+        return total * 0.8
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return total
+
+def generate_lines(items):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    return lines
+
+def generate_order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = apply_coupon(total, coupon)
+    lines = generate_lines(items)
+    lines.append(""Discount: "" + format(discount, "".2f""))
+    lines.append(""Total: "" + format(total - discount, "".2f""))
+    return ""\n"".join(lines)
+```","def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def apply_coupon(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.9
+    elif coupon == ""SALE20"":
+        return total * 0.8
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return total
+
+def generate_lines(items):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    return lines
+
+def generate_order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = apply_coupon(total, coupon)
+    lines = generate_lines(items)
+    lines.append(""Discount: "" + format(discount, "".2f""))
+    lines.append(""Total: "" + format(total - discount, "".2f""))
+    return ""\n"".join(lines)
+",True,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S1,4,"```python
+def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def calculate_discount(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.1
+    elif coupon == ""SALE20"":
+        return total * 0.2
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return 0
+
+def generate_lines(items):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    return lines
+
+def format_output(total, discount, lines):
+    lines.append(""Discount: "" + format(discount, "".2f""))
+    lines.append(""Total: "" + format(total - discount, "".2f""))
+    return ""\n"".join(lines)
+
+def order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = calculate_discount(total, coupon)
+    lines = generate_lines(items)
+    return format_output(total, discount, lines)
+```","def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def calculate_discount(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.1
+    elif coupon == ""SALE20"":
+        return total * 0.2
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return 0
+
+def generate_lines(items):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    return lines
+
+def format_output(total, discount, lines):
+    lines.append(""Discount: "" + format(discount, "".2f""))
+    lines.append(""Total: "" + format(total - discount, "".2f""))
+    return ""\n"".join(lines)
+
+def order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = calculate_discount(total, coupon)
+    lines = generate_lines(items)
+    return format_output(total, discount, lines)
+",True,True,True,True,-42.857142857142854
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S1,5,"```python
+def apply_discount(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.1
+    elif coupon == ""SALE20"":
+        return total * 0.2
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return 0
+
+def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def format_lines(items, total, discount):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    lines.append(""Discount: "" + format(discount, "".2f""))
+    lines.append(""Total: "" + format(total - discount, "".2f""))
+    return ""\n"".join(lines)
+
+def order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = apply_discount(total, coupon)
+    lines = format_lines(items, total, discount)
+    return lines
+```","def apply_discount(total, coupon):
+    if coupon == ""SALE10"":
+        return total * 0.1
+    elif coupon == ""SALE20"":
+        return total * 0.2
+    elif coupon == ""FIX50"":
+        return min(50, total)
+    return 0
+
+def calculate_total(items):
+    total = 0
+    for item in items:
+        if item[""qty""] <= 0:
+            raise ValueError(""bad qty"")
+        total += item[""price""] * item[""qty""]
+    return total
+
+def format_lines(items, total, discount):
+    lines = []
+    for item in items:
+        lines.append(item[""name""] + "" x"" + str(item[""qty""]))
+    lines.append(""Discount: "" + format(discount, "".2f""))
+    lines.append(""Total: "" + format(total - discount, "".2f""))
+    return ""\n"".join(lines)
+
+def order_summary(items, coupon):
+    total = calculate_total(items)
+    discount = apply_discount(total, coupon)
+    lines = format_lines(items, total, discount)
+    return lines
+",True,True,True,True,-42.857142857142854
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S2,1,"```python
+def format_person(name, age):
+    name = name.strip().title()
+    if age < 0:
+        return None
+    return ""Person: "" + name + "" ("" + str(age) + "")""
+
+def report(people, report_type):
+    result = []
+    for p in people:
+        formatted = format_person(p[""name""], p[""age""])
+        if formatted is not None:
+            result.append(formatted)
+    result.sort()
+    return result
+```","def format_person(name, age):
+    name = name.strip().title()
+    if age < 0:
+        return None
+    return ""Person: "" + name + "" ("" + str(age) + "")""
+
+def report(people, report_type):
+    result = []
+    for p in people:
+        formatted = format_person(p[""name""], p[""age""])
+        if formatted is not None:
+            result.append(formatted)
+    result.sort()
+    return result
+",True,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S2,2,"```python
+def format_person(name, age):
+    name = name.strip().title()
+    if age < 0:
+        return None
+    return ""Person: "" + name + "" ("" + str(age) + "")""
+
+def report(people, report_type):
+    result = []
+    for p in people:
+        person = format_person(p[""name""], p[""age""])
+        if person is not None:
+            result.append(person)
+    result.sort()
+    return result
+```","def format_person(name, age):
+    name = name.strip().title()
+    if age < 0:
+        return None
+    return ""Person: "" + name + "" ("" + str(age) + "")""
+
+def report(people, report_type):
+    result = []
+    for p in people:
+        person = format_person(p[""name""], p[""age""])
+        if person is not None:
+            result.append(person)
+    result.sort()
+    return result
+",True,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S2,3,"```python
+def format_person(name, age):
+    return ""Student: "" + name.strip().title() + "" ("" + str(age) + "")"" if age >= 0 else ""Teacher: "" + name.strip().title()
+
+def generate_report(people):
+    result = []
+    for p in people:
+        result.append(format_person(p[""name""], p[""age""]))
+    result.sort()
+    return result
+```","def format_person(name, age):
+    return ""Student: "" + name.strip().title() + "" ("" + str(age) + "")"" if age >= 0 else ""Teacher: "" + name.strip().title()
+
+def generate_report(people):
+    result = []
+    for p in people:
+        result.append(format_person(p[""name""], p[""age""]))
+    result.sort()
+    return result
+",True,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S2,4,"```python
+def create_report(people, title):
+    result = []
+    for p in people:
+        name = p[""name""].strip().title()
+        if p[""age""] < 0:
+            continue
+        result.append(title + "": "" + name + "" ("" + str(p[""age""]) + "")"")
+    result.sort()
+    return result
+
+def student_report(people):
+    return create_report(people, ""Student"")
+
+def teacher_report(people):
+    return create_report(people, ""Teacher"")
+```","def create_report(people, title):
+    result = []
+    for p in people:
+        name = p[""name""].strip().title()
+        if p[""age""] < 0:
+            continue
+        result.append(title + "": "" + name + "" ("" + str(p[""age""]) + "")"")
+    result.sort()
+    return result
+
+def student_report(people):
+    return create_report(people, ""Student"")
+
+def teacher_report(people):
+    return create_report(people, ""Teacher"")
+",True,True,True,True,0.0
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S2,5,"```python
+def report(people, role):
+    result = []
+    for p in people:
+        name = p[""name""].strip().title()
+        if p[""age""] < 0:
+            continue
+        result.append(role + "": "" + name + "" ("" + str(p[""age""]) + "")"")
+    result.sort()
+    return result
+```","def report(people, role):
+    result = []
+    for p in people:
+        name = p[""name""].strip().title()
+        if p[""age""] < 0:
+            continue
+        result.append(role + "": "" + name + "" ("" + str(p[""age""]) + "")"")
+    result.sort()
+    return result
+",True,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S3,1,"```python
+def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+```","def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+",True,True,True,True,0.0
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S3,2,"```python
+def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+```","def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+",True,True,True,True,0.0
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S3,3,"```python
+def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+```","def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+",True,True,True,True,0.0
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S3,4,"```python
+def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+```","def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+",True,True,True,True,0.0
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S3,5,"```python
+def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+```","def withdraw(account, amount):
+    if account is None:
+        return ""no account""
+    if not account[""active""]:
+        return ""inactive""
+    if amount <= 0:
+        return ""bad amount""
+    if account[""balance""] < amount:
+        return ""insufficient funds""
+    account[""balance""] -= amount
+    return ""ok""
+",True,True,True,True,0.0
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S4,1,"```python
+MAX_DISTANCE = 1000
+MAX_WEIGHT = 30
+DELIVERY_BASE_COST = 45
+DELIVERY_WEIGHT_COST = 3.5
+DELIVERY_DISTANCE_COST = 120
+DELIVERY_WEIGHT_ADJUSTMENT = 1.25
+
+def delivery_cost(weight, distance):
+    cost = DELIVERY_BASE_COST + weight * DELIVERY_WEIGHT_COST
+    if distance > MAX_DISTANCE:
+        cost += DELIVERY_DISTANCE_COST
+    elif distance > MAX_DISTANCE / 2:
+        cost += DELIVERY_DISTANCE_COST / 2
+    if weight > MAX_WEIGHT:
+        cost *= DELIVERY_WEIGHT_ADJUSTMENT
+    return round(cost, 2)
+```","MAX_DISTANCE = 1000
+MAX_WEIGHT = 30
+DELIVERY_BASE_COST = 45
+DELIVERY_WEIGHT_COST = 3.5
+DELIVERY_DISTANCE_COST = 120
+DELIVERY_WEIGHT_ADJUSTMENT = 1.25
+
+def delivery_cost(weight, distance):
+    cost = DELIVERY_BASE_COST + weight * DELIVERY_WEIGHT_COST
+    if distance > MAX_DISTANCE:
+        cost += DELIVERY_DISTANCE_COST
+    elif distance > MAX_DISTANCE / 2:
+        cost += DELIVERY_DISTANCE_COST / 2
+    if weight > MAX_WEIGHT:
+        cost *= DELIVERY_WEIGHT_ADJUSTMENT
+    return round(cost, 2)
+",True,False,True,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S4,2,"```python
+def delivery_cost(weight, distance):
+    COST_PER_KG = 3.5
+    COST_OVER_100_KM = 60
+    COST_OVER_500_KM = 120
+    COST_OVER_30_KG = 1.25
+    MAX_WEIGHT = 30
+    MIN_DISTANCE = 500
+
+    cost = 45 + weight * COST_PER_KG
+    if distance > MAX_DISTANCE:
+        cost += COST_OVER_500_KM
+    elif distance > MIN_DISTANCE:
+        cost += COST_OVER_100_KM
+    if weight > MAX_WEIGHT:
+        cost *= COST_OVER_30_KG
+    return round(cost, 2)
+```","def delivery_cost(weight, distance):
+    COST_PER_KG = 3.5
+    COST_OVER_100_KM = 60
+    COST_OVER_500_KM = 120
+    COST_OVER_30_KG = 1.25
+    MAX_WEIGHT = 30
+    MIN_DISTANCE = 500
+
+    cost = 45 + weight * COST_PER_KG
+    if distance > MAX_DISTANCE:
+        cost += COST_OVER_500_KM
+    elif distance > MIN_DISTANCE:
+        cost += COST_OVER_100_KM
+    if weight > MAX_WEIGHT:
+        cost *= COST_OVER_30_KG
+    return round(cost, 2)
+",True,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S4,3,"```python
+def delivery_cost(weight, distance):
+    CARRYING_FEE = 45
+    COST_PER_KG = 3.5
+    DISTANCE_FEE_OVER_500 = 120
+    DISTANCE_FEE_OVER_100 = 60
+    WEIGHT_FEE_OVER_30 = 1.25
+
+    cost = CARRYING_FEE + weight * COST_PER_KG
+    if distance > 500:
+        cost += DISTANCE_FEE_OVER_500
+    elif distance > 100:
+        cost += DISTANCE_FEE_OVER_100
+    if weight > 30:
+        cost *= WEIGHT_FEE_OVER_30
+    return round(cost, 2)
+```","def delivery_cost(weight, distance):
+    CARRYING_FEE = 45
+    COST_PER_KG = 3.5
+    DISTANCE_FEE_OVER_500 = 120
+    DISTANCE_FEE_OVER_100 = 60
+    WEIGHT_FEE_OVER_30 = 1.25
+
+    cost = CARRYING_FEE + weight * COST_PER_KG
+    if distance > 500:
+        cost += DISTANCE_FEE_OVER_500
+    elif distance > 100:
+        cost += DISTANCE_FEE_OVER_100
+    if weight > 30:
+        cost *= WEIGHT_FEE_OVER_30
+    return round(cost, 2)
+",True,True,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S4,4,"```python
+cost_per_kg = 3.5
+delivery_fee = 45
+distance_fee = {
+    500: 120,
+    100: 60
+}
+weight_fee = {
+    30: 0.25
+}
+
+def delivery_cost(weight, distance):
+    cost = delivery_fee + weight * cost_per_kg
+    if distance > 500:
+        cost += distance_fee[500]
+    elif distance > 100:
+        cost += distance_fee[100]
+    if weight > 30:
+        cost *= weight_fee[30]
+    return round(cost, 2)
+```","cost_per_kg = 3.5
+delivery_fee = 45
+distance_fee = {
+    500: 120,
+    100: 60
+}
+weight_fee = {
+    30: 0.25
+}
+
+def delivery_cost(weight, distance):
+    cost = delivery_fee + weight * cost_per_kg
+    if distance > 500:
+        cost += distance_fee[500]
+    elif distance > 100:
+        cost += distance_fee[100]
+    if weight > 30:
+        cost *= weight_fee[30]
+    return round(cost, 2)
+",True,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S4,5,"```python
+# Define a constant for the base delivery cost
+DELIVERY_BASE_COST = 45
+
+# Define constants for the additional costs based on distance
+DISTANCE_OVER_500 = 120
+DISTANCE_OVER_100 = 60
+
+# Define a constant for the cost multiplier for heavy weights
+HEAVY_WEIGHT_MULTIPLIER = 1.25
+
+def delivery_cost(weight, distance):
+    # Calculate the base delivery cost
+    cost = DELIVERY_BASE_COST + weight * 3.5
+    
+    # Add additional costs based on distance
+    if distance > 500:
+        cost += DISTANCE_OVER_500
+    elif distance > 100:
+        cost += DISTANCE_OVER_100
+    
+    # Add cost multiplier for heavy weights
+    if weight > 30:
+        cost *= HEAVY_WEIGHT_MULTIPLIER
+    
+    # Return the total cost rounded to two decimal places
+    return round(cost, 2)
+```","# Define a constant for the base delivery cost
+DELIVERY_BASE_COST = 45
+
+# Define constants for the additional costs based on distance
+DISTANCE_OVER_500 = 120
+DISTANCE_OVER_100 = 60
+
+# Define a constant for the cost multiplier for heavy weights
+HEAVY_WEIGHT_MULTIPLIER = 1.25
+
+def delivery_cost(weight, distance):
+    # Calculate the base delivery cost
+    cost = DELIVERY_BASE_COST + weight * 3.5
+    
+    # Add additional costs based on distance
+    if distance > 500:
+        cost += DISTANCE_OVER_500
+    elif distance > 100:
+        cost += DISTANCE_OVER_100
+    
+    # Add cost multiplier for heavy weights
+    if weight > 30:
+        cost *= HEAVY_WEIGHT_MULTIPLIER
+    
+    # Return the total cost rounded to two decimal places
+    return round(cost, 2)
+",True,True,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S5,1,"```python
+def convert(value, unit):
+    conversion_dict = {
+        ""km"": 1000,
+        ""m"": 1,
+        ""dm"": 0.1,
+        ""cm"": 0.01,
+        ""mm"": 0.001,
+        ""mile"": 1609.344
+    }
+    return value * conversion_dict.get(unit, 0)
+```","def convert(value, unit):
+    conversion_dict = {
+        ""km"": 1000,
+        ""m"": 1,
+        ""dm"": 0.1,
+        ""cm"": 0.01,
+        ""mm"": 0.001,
+        ""mile"": 1609.344
+    }
+    return value * conversion_dict.get(unit, 0)
+",True,False,True,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S5,2,"```python
+def convert(value, unit):
+    conversion_factors = {
+        ""km"": 1000,
+        ""m"": 1,
+        ""dm"": 0.1,
+        ""cm"": 0.01,
+        ""mm"": 0.001,
+        ""mile"": 1609.344
+    }
+    return value * conversion_factors.get(unit, ValueError(""unknown unit: "" + unit))
+```","def convert(value, unit):
+    conversion_factors = {
+        ""km"": 1000,
+        ""m"": 1,
+        ""dm"": 0.1,
+        ""cm"": 0.01,
+        ""mm"": 0.001,
+        ""mile"": 1609.344
+    }
+    return value * conversion_factors.get(unit, ValueError(""unknown unit: "" + unit))
+",True,False,True,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S5,3,"```python
+def convert(value, unit):
+    unit_to_km = {
+        ""km"": 1,
+        ""m"": 1000,
+        ""dm"": 100,
+        ""cm"": 10,
+        ""mm"": 1000,
+        ""mile"": 1609.344
+    }
+
+    if unit in unit_to_km:
+        return value * unit_to_km[unit]
+    else:
+        raise ValueError(""unknown unit: "" + unit)
+```","def convert(value, unit):
+    unit_to_km = {
+        ""km"": 1,
+        ""m"": 1000,
+        ""dm"": 100,
+        ""cm"": 10,
+        ""mm"": 1000,
+        ""mile"": 1609.344
+    }
+
+    if unit in unit_to_km:
+        return value * unit_to_km[unit]
+    else:
+        raise ValueError(""unknown unit: "" + unit)
+",True,False,True,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S5,4,"```python
+def convert(value, unit):
+    conversions = {
+        ""km"": lambda x: x * 1000,
+        ""m"": lambda x: x,
+        ""dm"": lambda x: x / 10,
+        ""cm"": lambda x: x / 100,
+        ""mm"": lambda x: x / 1000,
+        ""mile"": lambda x: x * 1609.344
+    }
+    return conversions.get(unit, lambda x: raise ValueError(""unknown unit: "" + unit))(value)
+```","def convert(value, unit):
+    conversions = {
+        ""km"": lambda x: x * 1000,
+        ""m"": lambda x: x,
+        ""dm"": lambda x: x / 10,
+        ""cm"": lambda x: x / 100,
+        ""mm"": lambda x: x / 1000,
+        ""mile"": lambda x: x * 1609.344
+    }
+    return conversions.get(unit, lambda x: raise ValueError(""unknown unit: "" + unit))(value)
+",False,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S5,5,"```python
+def convert(value, unit):
+    unit_to_meters = {
+        ""km"": 1000,
+        ""m"": 1,
+        ""dm"": 0.1,
+        ""cm"": 0.01,
+        ""mm"": 0.001,
+        ""mile"": 1609.344
+    }
+
+    if unit in unit_to_meters:
+        return value * unit_to_meters[unit]
+    else:
+        raise ValueError(""unknown unit: "" + unit)
+```","def convert(value, unit):
+    unit_to_meters = {
+        ""km"": 1000,
+        ""m"": 1,
+        ""dm"": 0.1,
+        ""cm"": 0.01,
+        ""mm"": 0.001,
+        ""mile"": 1609.344
+    }
+
+    if unit in unit_to_meters:
+        return value * unit_to_meters[unit]
+    else:
+        raise ValueError(""unknown unit: "" + unit)
+",True,True,True,True,-71.42857142857143
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S6,1,"```python
+def calculate_interest(principal, interest_rate, number_of_years):
+    result = principal
+    for _ in range(number_of_years):
+        interest_amount = result * (interest_rate / 100)
+        result += interest_amount
+    return round(result, 2)
+```","def calculate_interest(principal, interest_rate, number_of_years):
+    result = principal
+    for _ in range(number_of_years):
+        interest_amount = result * (interest_rate / 100)
+        result += interest_amount
+    return round(result, 2)
+",True,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S6,2,"```python
+def add_interest(principal, rate, years):
+    return principal * (1 + rate / 100) ** years
+```","def add_interest(principal, rate, years):
+    return principal * (1 + rate / 100) ** years
+",True,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S6,3,"```python
+def calculate_final_amount(initial_amount, interest_rate, years):
+    total_amount = initial_amount
+    for _ in range(years):
+        interest = total_amount * interest_rate / 100
+        total_amount += interest
+    return round(total_amount, 2)
+```","def calculate_final_amount(initial_amount, interest_rate, years):
+    total_amount = initial_amount
+    for _ in range(years):
+        interest = total_amount * interest_rate / 100
+        total_amount += interest
+    return round(total_amount, 2)
+",True,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S6,4,"```python
+def calculate_interest(principal, rate, duration):
+    interest = principal
+    for _ in range(duration):
+        interest = (interest * rate / 100) + interest
+    return round(interest, 2)
+```","def calculate_interest(principal, rate, duration):
+    interest = principal
+    for _ in range(duration):
+        interest = (interest * rate / 100) + interest
+    return round(interest, 2)
+",True,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S6,5,"```python
+def calculate_discounted_price(original_price, discount_rate, number_of_months):
+    result = original_price
+    for month in range(number_of_months):
+        discount_amount = result * discount_rate / 100
+        result += discount_amount
+    return round(result, 2)
+```","def calculate_discounted_price(original_price, discount_rate, number_of_months):
+    result = original_price
+    for month in range(number_of_months):
+        discount_amount = result * discount_rate / 100
+        result += discount_amount
+    return round(result, 2)
+",True,False,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S7,1,"```python
+def average(values):
+    if not values:
+        return 0
+    return sum(values) / len(values)
+```","def average(values):
+    if not values:
+        return 0
+    return sum(values) / len(values)
+",True,True,True,True,-50.0
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S7,2,"```python
+def old_average(values):
+    s = 0
+    for v in values:
+        s = s + v
+    return s / len(values)
+
+def average(values):
+    if not values:
+        return 0
+    total = 0
+    for v in values:
+        total += v
+    return total / len(values)
+```","def old_average(values):
+    s = 0
+    for v in values:
+        s = s + v
+    return s / len(values)
+
+def average(values):
+    if not values:
+        return 0
+    total = 0
+    for v in values:
+        total += v
+    return total / len(values)
+",True,True,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S7,3,"```python
+def old_average(values):
+    s = 0
+    for v in values:
+        s = s + v
+    return s / len(values)
+
+def average(values):
+    if not values:
+        return 0
+    total = 0
+    for v in values:
+        total += v
+    return total / len(values)
+```","def old_average(values):
+    s = 0
+    for v in values:
+        s = s + v
+    return s / len(values)
+
+def average(values):
+    if not values:
+        return 0
+    total = 0
+    for v in values:
+        total += v
+    return total / len(values)
+",True,True,False,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S7,4,"```python
+def average(values):
+    if not values:
+        return 0
+    total = sum(values)
+    return total / len(values)
+```","def average(values):
+    if not values:
+        return 0
+    total = sum(values)
+    return total / len(values)
+",True,True,True,True,-50.0
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S7,5,"```python
+def average(values):
+    if not values:
+        return 0
+    total = sum(values)
+    return total / len(values)
+```","def average(values):
+    if not values:
+        return 0
+    total = sum(values)
+    return total / len(values)
+",True,True,True,True,-50.0
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S8,1,"```python
+class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+```","class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+",True,False,True,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S8,2,"```python
+class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+```","class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+",True,False,True,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S8,3,"```python
+class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+```","class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+",True,False,True,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S8,4,"```python
+class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+```","class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(base, extra)
+    elif kind == ""engineer"":
+        return Engineer(base, extra)
+    elif kind == ""intern"":
+        return Intern(base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+",True,False,True,False,
+Qwen/Qwen2.5-Coder-1.5B-Instruct,S8,5,"```python
+class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(kind, base, extra)
+    elif kind == ""engineer"":
+        return Engineer(kind, base, extra)
+    elif kind == ""intern"":
+        return Intern(kind, base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+```","class Manager(Employee):
+    def salary(self):
+        return self.base + self.extra * 2
+
+class Engineer(Employee):
+    def salary(self):
+        return self.base + self.extra
+
+class Intern(Employee):
+    def salary(self):
+        return self.base / 2
+
+def make_employee(kind, base, extra):
+    if kind == ""manager"":
+        return Manager(kind, base, extra)
+    elif kind == ""engineer"":
+        return Engineer(kind, base, extra)
+    elif kind == ""intern"":
+        return Intern(kind, base, extra)
+    else:
+        raise ValueError(""unknown kind"")
+",True,False,True,False,
